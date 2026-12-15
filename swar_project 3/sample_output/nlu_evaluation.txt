@@ -1,0 +1,99 @@
+
+Swar v1 keyword rules: 49/112 correct = 43.8%
+Confusion matrix (rows = true intent, columns = predicted)
+                  balance block_ca pay_card product_ refund_d reminder transfer  unknown
+balance                12        0        0        0        0        0        0        4
+block_card              0        7        0        0        0        0        0        9
+pay_card                0        0        6        0        0        0        0        8
+product_rate            0        0        0       10        0        0        0        4
+refund_dispute          4        0        0        0        0        0        0       18
+reminder                0        0        0        0        0        5        0        9
+transfer                2        0        0        0        0        0        9        5
+unknown                 0        0        0        0        0        0        0        0
+Misclassified:
+  'how much money do i have'  true=balance  predicted=unknown
+  'paise bhej do sunita ko'  true=transfer  predicted=balance
+  'bhejna hai 500 rupaye'  true=transfer  predicted=unknown
+  'pay 3000 to sunita patil'  true=transfer  predicted=unknown
+  'card chori ho gaya'  true=block_card  predicted=unknown
+  'my card is stolen'  true=block_card  predicted=unknown
+  'card band karo'  true=block_card  predicted=unknown
+  'freeze my card'  true=block_card  predicted=unknown
+  'hotlist my card'  true=block_card  predicted=unknown
+  'paise kaat liye refund kab milega'  true=refund_dispute  predicted=balance
+  'money was debited but order failed'  true=refund_dispute  predicted=unknown
+  'mere account se galat paise kat gaye'  true=refund_dispute  predicted=balance
+  'when will i get my refund'  true=refund_dispute  predicted=unknown
+  'refund status kya hai'  true=refund_dispute  predicted=unknown
+  'unknown transaction on my account'  true=refund_dispute  predicted=unknown
+  'i want to dispute a transaction'  true=refund_dispute  predicted=unknown
+  'paisa kat gaya par payment fail hua'  true=refund_dispute  predicted=balance
+  'wrong debit raise complaint'  true=refund_dispute  predicted=unknown
+  'refund nahi aaya abhi tak'  true=refund_dispute  predicted=unknown
+  'double charge ho gaya'  true=refund_dispute  predicted=unknown
+  'amount deducted twice'  true=refund_dispute  predicted=unknown
+  'fd ka byaaj kitna hai'  true=product_rate  predicted=unknown
+  'current fd rates'  true=product_rate  predicted=unknown
+  'set a reminder for rent on 1st'  true=reminder  predicted=unknown
+  'mujhe 10 tarikh ko yaad dilana'  true=reminder  predicted=unknown
+  'reminder lagao bill ke liye'  true=reminder  predicted=unknown
+  'set reminder for emi'  true=reminder  predicted=unknown
+  'yaad dilana phone bill bharna hai'  true=reminder  predicted=unknown
+  'credit card ka minimum due bharo'  true=pay_card  predicted=unknown
+  'credit card payment karo'  true=pay_card  predicted=unknown
+  'clear my card dues'  true=pay_card  predicted=unknown
+  'pay total amount due on card'  true=pay_card  predicted=unknown
+  'credit card bill bhar do'  true=pay_card  predicted=unknown
+  'savings account mein kitna hai'  true=balance  predicted=unknown
+  'what is left in my account'  true=balance  predicted=unknown
+  'khate mein kitne rupaye hain'  true=balance  predicted=unknown
+  'ramesh ko paise transfer karo'  true=transfer  predicted=balance
+  '500 rupaye bhejne hain sunita ko'  true=transfer  predicted=unknown
+  'neft to ramesh'  true=transfer  predicted=unknown
+  'imps 2000 to sunita'  true=transfer  predicted=unknown
+  'someone stole my credit card'  true=block_card  predicted=unknown
+  'card kho gaya hai'  true=block_card  predicted=unknown
+  'deactivate my card now'  true=block_card  predicted=unknown
+  'mera atm card gum ho gaya'  true=block_card  predicted=unknown
+  'paise kat gaye lekin recharge nahi hua'  true=refund_dispute  predicted=balance
+  'transaction failed but money deducted'  true=refund_dispute  predicted=unknown
+  'i did not make this transaction'  true=refund_dispute  predicted=unknown
+  'refund kab aayega'  true=refund_dispute  predicted=unknown
+  'complaint about a wrong charge'  true=refund_dispute  predicted=unknown
+  'mujhe refund chahiye'  true=refund_dispute  predicted=unknown
+  'fraud transaction on my account'  true=refund_dispute  predicted=unknown
+  'payment failed amount not returned'  true=refund_dispute  predicted=unknown
+  'galat transaction hua hai'  true=refund_dispute  predicted=unknown
+  'charged twice for one order'  true=refund_dispute  predicted=unknown
+  'next week yaad dila dena'  true=reminder  predicted=unknown
+  'mujhe kal yaad dilana'  true=reminder  predicted=unknown
+  'create a reminder for school fees'  true=reminder  predicted=unknown
+  'alert me before the due date'  true=reminder  predicted=unknown
+  'interest on fixed deposit for senior citizens'  true=product_rate  predicted=unknown
+  'fd par kitna interest milega'  true=product_rate  predicted=unknown
+  'card ka bill chuka do'  true=pay_card  predicted=unknown
+  'pay my card outstanding'  true=pay_card  predicted=unknown
+  'minimum due bhar do'  true=pay_card  predicted=unknown
+
+Swar v2 Naive Bayes (leave-one-out): 104/112 correct = 92.9%
+Confusion matrix (rows = true intent, columns = predicted)
+                  balance block_ca pay_card product_ refund_d reminder transfer  unknown
+balance                15        0        0        0        1        0        0        0
+block_card              0       13        3        0        0        0        0        0
+pay_card                0        1       13        0        0        0        0        0
+product_rate            0        0        0       14        0        0        0        0
+refund_dispute          0        1        0        1       20        0        0        0
+reminder                0        0        0        0        0       14        0        0
+transfer                0        0        0        0        1        0       15        0
+unknown                 0        0        0        0        0        0        0        0
+Misclassified:
+  'how much money do i have'  true=balance  predicted=refund_dispute
+  'make a transfer'  true=transfer  predicted=refund_dispute
+  'block credit card immediately'  true=block_card  predicted=pay_card
+  'card band karo'  true=block_card  predicted=pay_card
+  'refund status kya hai'  true=refund_dispute  predicted=product_rate
+  'double charge ho gaya'  true=refund_dispute  predicted=block_card
+  'clear my card dues'  true=pay_card  predicted=block_card
+  'someone stole my credit card'  true=block_card  predicted=pay_card
+
+v2 would ask a clarifying question on 20 of 112 sentences (confidence < 0.60).

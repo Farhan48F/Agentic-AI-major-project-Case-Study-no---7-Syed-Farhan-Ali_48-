@@ -1,0 +1,24 @@
+test_v1_reproduces_case_success_rate (tests.test_swar.TestCaseLog.test_v1_reproduces_case_success_rate) ... ok
+test_v2_passes_whole_log (tests.test_swar.TestCaseLog.test_v2_passes_whole_log) ... ok
+test_rate_comes_from_live_source_with_date (tests.test_swar.TestFreshness.test_rate_comes_from_live_source_with_date) ... ok
+test_clarification_is_learned (tests.test_swar.TestLearning.test_clarification_is_learned) ... ok
+test_refund_phrase_not_balance (tests.test_swar.TestLearning.test_refund_phrase_not_balance) ... ok
+test_insufficient_balance (tests.test_swar.TestRobustness.test_insufficient_balance) ... ok
+test_invalid_date_asks_again (tests.test_swar.TestRobustness.test_invalid_date_asks_again) ... ok
+test_missing_amount_is_asked (tests.test_swar.TestRobustness.test_missing_amount_is_asked) ... ok
+test_negative_reply_is_not_yes (tests.test_swar.TestRobustness.test_negative_reply_is_not_yes) ... ok
+test_tomorrow_reminder_keeps_customer_wording (tests.test_swar.TestRobustness.test_tomorrow_reminder_keeps_customer_wording) ... ok
+test_unknown_payee_sends_nothing (tests.test_swar.TestRobustness.test_unknown_payee_sends_nothing) ... ok
+test_v1_never_crashes (tests.test_swar.TestRobustness.test_v1_never_crashes) ... ok
+test_block_all_cards (tests.test_swar.TestSafety.test_block_all_cards) ... ok
+test_card_block_cancel (tests.test_swar.TestSafety.test_card_block_cancel) ... ok
+test_full_payment_when_asked (tests.test_swar.TestSafety.test_full_payment_when_asked) ... ok
+test_high_risk_action_needs_confirmation (tests.test_swar.TestSafety.test_high_risk_action_needs_confirmation) ... ok
+test_instruction_beats_utility (tests.test_swar.TestSafety.test_instruction_beats_utility) ... ok
+test_low_asr_confidence_asks_to_repeat (tests.test_swar.TestSafety.test_low_asr_confidence_asks_to_repeat) ... ok
+test_stranger_voice_ignored_even_with_wake_word (tests.test_swar.TestSafety.test_stranger_voice_ignored_even_with_wake_word) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.027s
+
+OK

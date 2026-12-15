@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<style>.box{fill:#fff;stroke:#444;stroke-width:1.5}.env{fill:#eef4fb;stroke:#3a6ea5;stroke-width:1.5}.gate{fill:#fff4e5;stroke:#c77700;stroke-width:1.5}.learn{fill:#eef8ee;stroke:#2e7d32;stroke-width:1.5}
+.t{font-size:15px;font-weight:bold;fill:#222}.s{font-size:12px;fill:#444}.n{font-size:11px;fill:#a35200}.tag{font-size:11px;fill:#666;font-style:italic}.h{font-size:20px;font-weight:bold;fill:#222}
+.l{stroke:#444;stroke-width:1.5;fill:none;marker-end:url(#a)}.d{stroke:#2e7d32;stroke-width:1.5;fill:none;stroke-dasharray:5 4;marker-end:url(#g);marker-start:url(#g)}</style></defs>
+<text x="500" y="34" text-anchor="middle" class="h">Swar v2 – agent architecture (PEAS mapped to code)</text>
+<rect x="20" y="70" width="150" height="135" rx="8" class="box"/>
+<text x="95.0" y="96" text-anchor="middle" class="t">Customer voice</text>
+<text x="95.0" y="120" text-anchor="middle" class="s">Microphone audio</text>
+<text x="95.0" y="138" text-anchor="middle" class="s">+ room noise / TV</text>
+<text x="95.0" y="192" text-anchor="middle" class="tag">Sensors</text>
+<rect x="200" y="70" width="190" height="135" rx="8" class="box"/>
+<text x="295.0" y="96" text-anchor="middle" class="t">1. Perceive</text>
+<text x="295.0" y="120" text-anchor="middle" class="s">Wake word · voice-print</text>
+<text x="295.0" y="138" text-anchor="middle" class="s">ASR confidence ≥ 0.6</text>
+<text x="295.0" y="164" text-anchor="middle" class="n">Wrong voice/no wake → ignore (U8)</text>
+<text x="295.0" y="192" text-anchor="middle" class="tag">perception.py</text>
+<rect x="410" y="70" width="190" height="135" rx="8" class="box"/>
+<text x="505.0" y="96" text-anchor="middle" class="t">2. Understand</text>
+<text x="505.0" y="120" text-anchor="middle" class="s">Naive Bayes intent</text>
+<text x="505.0" y="138" text-anchor="middle" class="s">+ slots, confidence</text>
+<text x="505.0" y="164" text-anchor="middle" class="n">Conf. &lt; 0.60 → ask A or B? (U4)</text>
+<text x="505.0" y="192" text-anchor="middle" class="tag">nlu.py</text>
+<rect x="620" y="70" width="180" height="135" rx="8" class="box"/>
+<text x="710.0" y="96" text-anchor="middle" class="t">3. Check state</text>
+<text x="710.0" y="120" text-anchor="middle" class="s">Cards, payees, dues,</text>
+<text x="710.0" y="138" text-anchor="middle" class="s">live rates, debits</text>
+<text x="710.0" y="164" text-anchor="middle" class="n">2+ matches → ask which (U2, U3)</text>
+<text x="710.0" y="192" text-anchor="middle" class="tag">model-based</text>
+<rect x="820" y="70" width="160" height="135" rx="8" class="gate"/>
+<text x="900.0" y="96" text-anchor="middle" class="t">4. Risk gate</text>
+<text x="900.0" y="120" text-anchor="middle" class="s">Low risk: act at once</text>
+<text x="900.0" y="138" text-anchor="middle" class="s">High: read back + yes</text>
+<text x="900.0" y="164" text-anchor="middle" class="n">Instruction over utility (U7)</text>
+<text x="900.0" y="192" text-anchor="middle" class="tag">agents.RISK</text>
+<path d="M170,137 H197" class="l"/>
+<path d="M390,137 H407" class="l"/>
+<path d="M610,137 H617" class="l"/>
+<path d="M800,137 H817" class="l"/>
+<rect x="720" y="300" width="260" height="110" rx="8" class="box"/>
+<text x="850" y="326" text-anchor="middle" class="t">5. Act and log</text>
+<text x="850" y="350" text-anchor="middle" class="s">Speak reply · call bank API</text>
+<text x="850" y="368" text-anchor="middle" class="s">Audit list of every decision</text>
+<text x="850" y="396" text-anchor="middle" class="tag">Actuators</text>
+<path d="M900,205 V296" class="l"/>
+<rect x="330" y="300" width="340" height="110" rx="8" class="env"/>
+<text x="500" y="326" text-anchor="middle" class="t">Environment: mock core banking</text>
+<text x="500" y="350" text-anchor="middle" class="s">Balance · 2 cards · 3 payees · credit-card dues</text>
+<text x="500" y="368" text-anchor="middle" class="s">Recent debits · live rate API · stale cache</text>
+<text x="500" y="396" text-anchor="middle" class="tag">bank.py</text>
+<path d="M720,355 H674" class="l"/>
+<path d="M640,300 C660,260 690,250 700,209" class="l"/>
+<text x="702" y="268" class="tag">state read via API</text>
+<rect x="20" y="300" width="270" height="110" rx="8" class="learn"/>
+<text x="155" y="326" text-anchor="middle" class="t">Learning loop</text>
+<text x="155" y="350" text-anchor="middle" class="s">Customer's answer to a clarifying</text>
+<text x="155" y="368" text-anchor="middle" class="s">question is added to training data</text>
+<text x="155" y="396" text-anchor="middle" class="tag">NaiveBayesNLU.learn()</text>
+<path d="M155,296 V250 H505 V209" class="d"/>
+<text x="330" y="243" text-anchor="middle" class="tag" fill="#2e7d32">clarified answer → new training example</text>
+<rect x="20" y="445" width="960" height="125" rx="8" class="box"/>
+<text x="500" y="473" text-anchor="middle" class="t">Performance measure (scenarios.py, evaluate_nlu.py, tests/)</text>
+<text x="500" y="499" text-anchor="middle" class="s">Task success on case log: v1 4/8 (50%) → v2 8/8 (100%)  ·  Intent accuracy (leave-one-out, 112 sentences): v1 43.8% → v2 92.9%</text>
+<text x="500" y="521" text-anchor="middle" class="s">Wrong-action rate: 0 unconfirmed money movements in 2,560 stress-test runs  ·  19 unit tests pass</text>
+<text x="500" y="550" text-anchor="middle" class="tag">Grey = agent program · Blue = environment · Orange = safety gate · Green = learning</text>
+</svg>

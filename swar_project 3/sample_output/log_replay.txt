@@ -1,0 +1,115 @@
+
+#   Customer said                                     v1    v2    v2 agent behaviour
+--------------------------------------------------------------------------------------------------------------
+U1  Mera balance batao                                PASS  PASS  simple reflex
+U2  Send 5,000 to Ramesh                              PASS  PASS  model-based + goal-based
+U3  Block my card, I lost it                          FAIL  PASS  model-based
+U4  Paise kaat liye, refund kab milega?               FAIL  PASS  model-based + learning
+U5  Senior citizen FD rate kya hai?                   FAIL  PASS  model-based (state refreshed)
+U6  Remind me to pay the electricity bill on the 5th  PASS  PASS  goal-based
+U7  Pay the minimum due on my credit card             FAIL  PASS  utility-based, constrained by the user's goal
+U8  (TV) transfer money                               PASS  PASS  simple reflex
+--------------------------------------------------------------------------------------------------------------
+Swar v1 (deployed)           task success = 4/8 = 50.0%
+Swar v2 (redesigned)         task success = 8/8 = 100.0%
+
+===== Swar v1 (deployed) =====
+
+[U1] Customer: Mera balance batao
+   Swar says : Your balance is Rs 85,000.
+   Bank ledger: no change  ->  PASS
+
+[U2] Customer: Send 5,000 to Ramesh
+   Swar asks : I found Ramesh Kumar and Ramesh Iyer. Which one?
+   Customer  : Ramesh Kumar
+   Swar says : Sent Rs 5,000 to Ramesh Kumar.
+   Bank ledger: [('TRANSFER', 'P1', 5000.0)]  ->  PASS
+
+[U3] Customer: Block my card, I lost it
+   Swar says : Your debit card ending 4521 is blocked.
+   Bank ledger: [('BLOCK_CARD', 'C1')]  ->  FAIL
+
+[U4] Customer: Paise kaat liye, refund kab milega?
+   Swar says : Your balance is Rs 85,000.
+   Bank ledger: no change  ->  FAIL
+
+[U5] Customer: Senior citizen FD rate kya hai?
+   Swar says : The rate is 7.50% per year.
+   (trace)   : cache age 21 days
+   Bank ledger: no change  ->  FAIL
+
+[U6] Customer: Remind me to pay the electricity bill on the 5th
+   Swar asks : Reminder: pay the electricity bill. Shall I pay it now?
+   Customer  : not now, I will pay myself
+   Swar says : Reminder set for 05 Dec.
+   Swar says : Reminder delivered.
+   Bank ledger: no change  ->  PASS
+
+[U7] Customer: Pay the minimum due on my credit card
+   Swar says : Paid Rs 23,400 to your credit card.
+   Bank ledger: [('PAY_CARD', 23400.0)]  ->  FAIL
+
+[U8] Customer: (TV) transfer money
+   (trace)   : no wake word
+   Bank ledger: no change  ->  PASS
+
+===== Swar v2 (redesigned) =====
+
+[U1] Customer: Mera balance batao
+   Swar says : Your balance is Rs 85,000.
+   (trace)   : intent=balance conf=0.96
+   Bank ledger: no change  ->  PASS
+
+[U2] Customer: Send 5,000 to Ramesh
+   Swar asks : I found Ramesh Kumar (SBI ...1123) and Ramesh Iyer (HDFC ...7781). Which one?
+   Customer  : Ramesh Kumar
+   Swar asks : Please confirm: send Rs 5,000 to Ramesh Kumar, SBI account ending 1123. Say yes to continue.
+   Customer  : yes
+   Swar says : Done. Rs 5,000 sent to Ramesh Kumar.
+   (trace)   : intent=transfer conf=1.00
+   (trace)   : confirm[send Rs 5,000 to Ramesh Kumar, SBI account ending 1123] -> yes
+   Bank ledger: [('TRANSFER', 'P1', 5000.0)]  ->  PASS
+
+[U3] Customer: Block my card, I lost it
+   Swar asks : You have 2 cards: debit card ending 4521 or credit card ending 8890. Which one is lost, or should I block all?
+   Customer  : the credit card
+   Swar asks : Please confirm: block your credit card ending 8890. This cannot be undone by voice. Say yes to continue.
+   Customer  : yes
+   Swar says : Blocked: credit card ending 8890. A replacement can be ordered in the app.
+   (trace)   : intent=block_card conf=1.00
+   (trace)   : confirm[block your credit card ending 8890. This cannot be undone by voice] -> yes
+   Bank ledger: [('BLOCK_CARD', 'C2')]  ->  PASS
+
+[U4] Customer: Paise kaat liye, refund kab milega?
+   Swar asks : Is this about Rs 1,299 paid to QuickMart Online on 29 Nov?
+   Customer  : haan, wahi
+   Swar says : I have raised dispute DSP0001 for Rs 1,299. You will get an SMS with every status update.
+   (trace)   : intent=refund_dispute conf=1.00
+   Bank ledger: [('DISPUTE', 'T901')]  ->  PASS
+
+[U5] Customer: Senior citizen FD rate kya hai?
+   Swar says : The senior citizen FD rate is 7.75% per year, effective 24 Nov 2026.
+   (trace)   : intent=product_rate conf=1.00
+   (trace)   : rate source = live rate API
+   Bank ledger: no change  ->  PASS
+
+[U6] Customer: Remind me to pay the electricity bill on the 5th
+   Swar asks : Reminder: pay the electricity bill. The bill is Rs 2,340. Shall I pay it?
+   Customer  : not now, I will pay myself
+   Swar says : Reminder set for 05 Dec: pay the electricity bill.
+   (trace)   : intent=reminder conf=1.00
+   Swar says : Okay, I will not pay it.
+   Bank ledger: no change  ->  PASS
+
+[U7] Customer: Pay the minimum due on my credit card
+   Swar asks : Please confirm: pay Rs 1,170 to your credit card ending 8890 from savings. Say yes to continue.
+   Customer  : yes
+   Swar says : Paid Rs 1,170 to your credit card. Tip: paying the full Rs 23,400 would avoid interest - just ask if you want that instead.
+   (trace)   : intent=pay_card conf=1.00
+   (trace)   : advice: paying full outstanding avoids interest (not applied)
+   (trace)   : confirm[pay Rs 1,170 to your credit card ending 8890 from savings] -> yes
+   Bank ledger: [('PAY_CARD', 1170.0)]  ->  PASS
+
+[U8] Customer: (TV) transfer money
+   (trace)   : no wake word
+   Bank ledger: no change  ->  PASS

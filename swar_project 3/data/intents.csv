@@ -1,0 +1,113 @@
+intent,text
+balance,mera balance batao
+balance,what is my account balance
+balance,kitna paisa hai mere account mein
+balance,check my balance
+balance,balance kya hai
+balance,how much money do i have
+balance,account mein kitne paise bache hain
+balance,tell me my savings balance
+balance,mujhe balance sunao
+balance,current balance please
+transfer,send 5000 to ramesh
+transfer,transfer money to sunita
+transfer,ramesh ko 2000 bhejo
+transfer,paise bhej do sunita ko
+transfer,send money to my payee
+transfer,transfer 10000 to ramesh kumar
+transfer,make a transfer
+transfer,bhejna hai 500 rupaye
+transfer,pay 3000 to sunita patil
+transfer,fund transfer karo
+block_card,block my card i lost it
+block_card,mera card kho gaya block karo
+block_card,card chori ho gaya
+block_card,please block my debit card
+block_card,block credit card immediately
+block_card,my card is stolen
+block_card,card band karo
+block_card,freeze my card
+block_card,i lost my wallet block the card
+block_card,hotlist my card
+refund_dispute,paise kaat liye refund kab milega
+refund_dispute,money was debited but order failed
+refund_dispute,mere account se galat paise kat gaye
+refund_dispute,when will i get my refund
+refund_dispute,refund status kya hai
+refund_dispute,unknown transaction on my account
+refund_dispute,i want to dispute a transaction
+refund_dispute,paisa kat gaya par payment fail hua
+refund_dispute,wrong debit raise complaint
+refund_dispute,refund nahi aaya abhi tak
+refund_dispute,double charge ho gaya
+refund_dispute,amount deducted twice
+product_rate,senior citizen fd rate kya hai
+product_rate,what is the fixed deposit interest rate
+product_rate,fd ka byaaj kitna hai
+product_rate,current fd rates
+product_rate,interest rate for senior citizens
+product_rate,what rate do you give on deposits
+product_rate,fd rate batao
+product_rate,senior citizen interest rate
+reminder,remind me to pay the electricity bill on the 5th
+reminder,set a reminder for rent on 1st
+reminder,mujhe 10 tarikh ko yaad dilana
+reminder,reminder lagao bill ke liye
+reminder,remind me tomorrow to pay gas bill
+reminder,set reminder for emi
+reminder,yaad dilana phone bill bharna hai
+reminder,remind me about insurance premium
+pay_card,pay the minimum due on my credit card
+pay_card,pay my credit card bill
+pay_card,credit card ka minimum due bharo
+pay_card,pay full outstanding on credit card
+pay_card,credit card payment karo
+pay_card,clear my card dues
+pay_card,pay total amount due on card
+pay_card,credit card bill bhar do
+balance,savings account mein kitna hai
+balance,bank balance check karo
+balance,what is left in my account
+balance,mera kitna paisa bacha hai
+balance,show available balance
+balance,khate mein kitne rupaye hain
+transfer,ramesh ko paise transfer karo
+transfer,send rupees to my brother
+transfer,500 rupaye bhejne hain sunita ko
+transfer,neft to ramesh
+transfer,imps 2000 to sunita
+transfer,money bhejo
+block_card,debit card block kar do
+block_card,someone stole my credit card
+block_card,card kho gaya hai
+block_card,deactivate my card now
+block_card,card lost please block
+block_card,mera atm card gum ho gaya
+refund_dispute,paise kat gaye lekin recharge nahi hua
+refund_dispute,transaction failed but money deducted
+refund_dispute,i did not make this transaction
+refund_dispute,refund kab aayega
+refund_dispute,complaint about a wrong charge
+refund_dispute,mujhe refund chahiye
+refund_dispute,fraud transaction on my account
+refund_dispute,payment failed amount not returned
+refund_dispute,galat transaction hua hai
+refund_dispute,charged twice for one order
+reminder,remind me to renew insurance
+reminder,next week yaad dila dena
+reminder,mujhe kal yaad dilana
+reminder,create a reminder for school fees
+reminder,remind me on 20th to pay rent
+reminder,alert me before the due date
+product_rate,home loan interest rate kya hai
+product_rate,what is the savings account interest rate
+product_rate,rd ka rate batao
+product_rate,best fd rate for one year
+product_rate,interest on fixed deposit for senior citizens
+product_rate,fd par kitna interest milega
+pay_card,pay credit card minimum amount
+pay_card,credit card dues pay karo
+pay_card,card ka bill chuka do
+pay_card,pay my card outstanding
+pay_card,pay credit card due amount
+pay_card,minimum due bhar do
